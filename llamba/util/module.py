@@ -2,7 +2,7 @@ from pyexpat.errors import messages
 
 from llamba.chatmodels.chat_model import BaseChatModel
 from llamba.util.strings.language_manager import get_string
-from llamba.util.clock import Clock
+from llamba.util.model import Model
 from importlib.resources import files
 from typing import Callable
 import pandas as pd
@@ -23,12 +23,11 @@ class Module:
         self.module_type = ""
         self.chat_model = BaseChatModel()
         self.document_repo = None
-        self.clock: Clock = ""
+        self.clock_model: Model = None
         self.condition = ""
         self.answer = ""
         self.feats = feats
         self.language = "ru"
-        self.clock = None
         self.prepare_data = prepare_data
         self.shap = shap
         self.shap_radicals = shap_radicals
@@ -52,8 +51,8 @@ class Module:
 
         return "\n".join(shap_analysis)
         
-    def specify_clock_name(self, name: str, doi: str):
-        self.clock = Clock(name, doi)
+    def specify_model_name(self, name: str, doi: str):
+        self.clock_model = Model(name, doi)
 
     def describe_feats(self):
         answer = ""
@@ -74,9 +73,9 @@ class Module:
                 prompt += get_string("context", context=context)
             except:
                 pass
-        if self.clock:
-            clock_prompt = get_string("clock", clock_name=self.clock.name, clock_doi=self.clock.doi)
-            prompt = clock_prompt + prompt
+        if self.clock_model:
+            model_prompt = get_string("model", model_name=self.clock_model.name, model_doi=self.clock_model.doi)
+            prompt = model_prompt + prompt
         res = self.chat_model.query(prompt=prompt)[1]
         return res
 

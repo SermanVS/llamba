@@ -14,12 +14,9 @@ class MortalityPredictor(Module):
     def analyze(self, data: pd.DataFrame, **kwargs):
         mortality = self.mortality_predictor.predict_mortality(data)
         self.answer += get_string("mortality_opening", name=self.name)
-        if np.isclose(mortality, 1.0):
-            self.answer += get_string("mortality_1")
-        else:
-            self.answer += get_string("mortality_0")
+        self.answer += get_string("mortality_0", mortality=mortality)
 
-        if self.clock:
+        if self.clock_model:
             self.answer += '\n' + self.explain(data)
         if type(self.shap) is pd.DataFrame and type(self.shap_radicals) is pd.DataFrame:
             self.answer += self.analyze_shap()

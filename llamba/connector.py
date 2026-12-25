@@ -1,7 +1,6 @@
 import pandas as pd
 
 from llamba.chatmodels.chat_model import BaseChatModel
-from llamba.util.clock import Clock
 from llamba.util.condition import Condition
 from llamba.util.document_repo import DocumentRepoQdrant
 from llamba.util.module_coordinator import ModuleCoordinator
@@ -12,14 +11,11 @@ class LlambaConnector:
     def __init__(self, chat_model: BaseChatModel, **kwargs):
         self.module_coordinator = ModuleCoordinator()
         self.chat_model = chat_model
-        self.clock = ""
         self.condition = ""
         self.language = kwargs.get('language', "ru")
         set_language(Lang.EN if self.language == 'en' else Lang.RU)
         self.document_repo = None
 
-    
-    
     def specify_db(self, document_repo: DocumentRepoQdrant):
         self.document_repo = document_repo
 
